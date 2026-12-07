@@ -1,0 +1,15 @@
+{
+  "seed": 3303,
+  "replicates": 20000,
+  "days": 1035,
+  "analytical_mean": 83.79435862756375,
+  "analytical_variance": 48.976061611187326,
+  "analytic_sd": 6.998289906197608,
+  "simulated_mean": 83.9411,
+  "simulated_variance": 48.86867422371119,
+  "simulated_sd": 6.990613293818447,
+  "lower": 70,
+  "upper": 98,
+  "model": "forest",
+  "modeled_count": 91
+}

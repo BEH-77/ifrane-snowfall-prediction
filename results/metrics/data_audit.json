@@ -1,0 +1,279 @@
+{
+  "files": {
+    "grid": {
+      "name": "open-meteo-33.50N5.12W1648m USED.csv",
+      "sha256": "8a1eb9896dd2bf0c860267c2da63f3fb38b1c664233d0a5c740f52fadef21fe4"
+    },
+    "monthly": {
+      "name": "Ifrane_60160_observed_monthly_2022-11_to_2026-10.csv",
+      "sha256": "d09ec22c7ddd19c133102f26a620b0a597014caa0ba9b17db1a95bc2e993fd8d"
+    },
+    "hourly": {
+      "name": "Ifrane_60160_observed_hourly_2026-09-15_to_2026-11-27.csv",
+      "sha256": "921c093a128539a9a601ed535c1545a151e6bfa9c958c2f15acdb20d508f4805"
+    },
+    "events": {
+      "name": "Ifrane_2022-2026_sparse_verified_DGM_events.csv",
+      "sha256": "01ee9b6fa39756c61d65b3268f7dceb608f81c521eadf05a6da3e9a239689a81"
+    }
+  },
+  "grid": {
+    "metadata": {
+      "latitude": 33.497364,
+      "longitude": -5.1237793,
+      "elevation": 1648.0,
+      "utc_offset_seconds": 0,
+      "timezone": "GMT",
+      "timezone_abbreviation": "GMT"
+    },
+    "first": "2005-01-01T00:00:00+00:00",
+    "last": "2026-10-31T23:00:00+00:00",
+    "hours": 191376,
+    "variables": 17,
+    "missing": {
+      "temperature_2m": 0,
+      "relative_humidity_2m": 0,
+      "dew_point_2m": 0,
+      "precipitation": 0,
+      "rain": 0,
+      "snowfall": 0,
+      "snow_depth": 0,
+      "surface_pressure": 0,
+      "cloud_cover": 0,
+      "wind_speed_10m": 0,
+      "wind_speed_100m": 0,
+      "wind_direction_100m": 0,
+      "wind_direction_10m": 0,
+      "cloud_cover_low": 0,
+      "cloud_cover_mid": 0,
+      "cloud_cover_high": 0,
+      "wet_bulb_temperature_2m": 0
+    },
+    "duplicate_timestamps": 0,
+    "missing_hours": 0,
+    "screening_flags": {
+      "relative_humidity_2m": 0,
+      "cloud_cover": 0,
+      "cloud_cover_low": 0,
+      "cloud_cover_mid": 0,
+      "cloud_cover_high": 0,
+      "wind_direction_100m": 0,
+      "wind_direction_10m": 0,
+      "precipitation": 0,
+      "rain": 0,
+      "snowfall": 0,
+      "snow_depth": 0,
+      "wind_speed_10m": 0,
+      "wind_speed_100m": 0,
+      "temperature_2m": 0,
+      "dew_point_2m": 0,
+      "wet_bulb_temperature_2m": 0,
+      "surface_pressure": 0,
+      "rain_above_precipitation": 0
+    },
+    "screening_limits": {
+      "relative_humidity_2m": [
+        0,
+        100
+      ],
+      "cloud_cover": [
+        0,
+        100
+      ],
+      "cloud_cover_low": [
+        0,
+        100
+      ],
+      "cloud_cover_mid": [
+        0,
+        100
+      ],
+      "cloud_cover_high": [
+        0,
+        100
+      ],
+      "wind_direction_100m": [
+        0,
+        360
+      ],
+      "wind_direction_10m": [
+        0,
+        360
+      ],
+      "precipitation": [
+        0,
+        null
+      ],
+      "rain": [
+        0,
+        null
+      ],
+      "snowfall": [
+        0,
+        null
+      ],
+      "snow_depth": [
+        0,
+        null
+      ],
+      "wind_speed_10m": [
+        0,
+        null
+      ],
+      "wind_speed_100m": [
+        0,
+        null
+      ],
+      "temperature_2m": [
+        -90,
+        60
+      ],
+      "dew_point_2m": [
+        -90,
+        60
+      ],
+      "wet_bulb_temperature_2m": [
+        -90,
+        60
+      ],
+      "surface_pressure": [
+        600,
+        1100
+      ]
+    },
+    "ranges": {
+      "temperature_2m": {
+        "unit": "°C",
+        "min": -14.0,
+        "max": 36.4
+      },
+      "relative_humidity_2m": {
+        "unit": "%",
+        "min": 3.0,
+        "max": 100.0
+      },
+      "dew_point_2m": {
+        "unit": "°C",
+        "min": -31.7,
+        "max": 19.5
+      },
+      "precipitation": {
+        "unit": "mm",
+        "min": 0.0,
+        "max": 7.9
+      },
+      "rain": {
+        "unit": "mm",
+        "min": 0.0,
+        "max": 7.5
+      },
+      "snowfall": {
+        "unit": "cm",
+        "min": 0.0,
+        "max": 5.53
+      },
+      "snow_depth": {
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.38
+      },
+      "surface_pressure": {
+        "unit": "hPa",
+        "min": 810.8,
+        "max": 855.8
+      },
+      "cloud_cover": {
+        "unit": "%",
+        "min": 0.0,
+        "max": 100.0
+      },
+      "wind_speed_10m": {
+        "unit": "km/h",
+        "min": 0.0,
+        "max": 46.6
+      },
+      "wind_speed_100m": {
+        "unit": "km/h",
+        "min": 0.0,
+        "max": 77.5
+      },
+      "wind_direction_100m": {
+        "unit": "°",
+        "min": 1.0,
+        "max": 360.0
+      },
+      "wind_direction_10m": {
+        "unit": "°",
+        "min": 1.0,
+        "max": 360.0
+      },
+      "cloud_cover_low": {
+        "unit": "%",
+        "min": 0.0,
+        "max": 100.0
+      },
+      "cloud_cover_mid": {
+        "unit": "%",
+        "min": 0.0,
+        "max": 100.0
+      },
+      "cloud_cover_high": {
+        "unit": "%",
+        "min": 0.0,
+        "max": 100.0
+      },
+      "wet_bulb_temperature_2m": {
+        "unit": "°C",
+        "min": -15.5,
+        "max": 21.2
+      }
+    },
+    "snow_hours": 5358
+  },
+  "historical": {
+    "days": 7974,
+    "snow_days": 643,
+    "no_snow_days": 7331,
+    "prior": 0.08063707047905694,
+    "bernoulli_variance": 0.07413473334361255,
+    "bernoulli_sd": 0.27227694236496147,
+    "bayes": {
+      "joint_days": 307,
+      "cold_humid_days": 381,
+      "cold_humid_non_snow_days": 74,
+      "likelihood": 0.4774494556765163,
+      "false_likelihood": 0.010094120856636203,
+      "evidence": 0.047780285929270125,
+      "posterior": 0.8057742782152231
+    },
+    "temperature_skew": 0.07329026838011589,
+    "temperature_ecdf": {
+      "0": 0.020817657386506146,
+      "5": 0.16679207424128417,
+      "10": 0.4090795084023075
+    },
+    "temperature_target_covariance": -0.8571137768491568,
+    "humidity_target_covariance": 2.228633222434218
+  },
+  "supplementary": {
+    "monthly_rows": 48,
+    "monthly_overlap": 48,
+    "hourly_rows": 1619,
+    "hourly_overlap": 1026,
+    "events_rows": 74,
+    "event_types": {
+      "snow_height_reported": 37,
+      "rainfall_24h": 32,
+      "daily_min_temperature": 3,
+      "daily_max_temperature": 2
+    },
+    "city_height_rows": 5,
+    "city_height_positive_matches": 5
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "reportlab": "4.4.9"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "seed": 3301,
+  "features": [
+    "lag1_tmin",
+    "lag1_tmax",
+    "lag1_rh",
+    "lag1_wet_bulb",
+    "lag1_precip",
+    "lag1_pressure",
+    "lag1_cloud",
+    "lag1_wind",
+    "lag1_snow",
+    "lag3_tmean",
+    "lag3_precip",
+    "month_sin",
+    "month_cos"
+  ],
+  "names": {
+    "no_snow": "No snowfall",
+    "frequency": "Historical rate",
+    "monthly": "Monthly rate",
+    "persistence": "Persistence",
+    "logistic": "Logistic regression",
+    "forest": "Random forest"
+  },
+  "backend": "numpy",
+  "configuration_rule": "Minimum validation Brier score within each family",
+  "simulation_model_rule": "Lowest validation Brier among the two selected ML models",
+  "simulation_model": "forest",
+  "selected": {
+    "logistic": {
+      "model": "logistic",
+      "candidate": 3,
+      "parameters": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "roc_auc": 0.938449053697183,
+      "average_precision": 0.5503147414093679,
+      "brier": 0.04135845604213056
+    },
+    "forest": {
+      "model": "forest",
+      "candidate": 3,
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "roc_auc": 0.9381877200704225,
+      "average_precision": 0.5099996715081028,
+      "brier": 0.04087395404145468
+    }
+  },
+  "candidates": [
+    {
+      "model": "logistic",
+      "candidate": 1,
+      "parameters": {
+        "C": 0.1,
+        "class_weight": null
+      },
+      "roc_auc": 0.9379126320422535,
+      "average_precision": 0.5348493169756041,
+      "brier": 0.04154170260412202
+    },
+    {
+      "model": "logistic",
+      "candidate": 2,
+      "parameters": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "roc_auc": 0.9382840008802817,
+      "average_precision": 0.5501494109739842,
+      "brier": 0.04146153359282135
+    },
+    {
+      "model": "logistic",
+      "candidate": 3,
+      "parameters": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "roc_auc": 0.938449053697183,
+      "average_precision": 0.5503147414093679,
+      "brier": 0.04135845604213056
+    },
+    {
+      "model": "logistic",
+      "candidate": 4,
+      "parameters": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "roc_auc": 0.9380639304577465,
+      "average_precision": 0.5276911088427273,
+      "brier": 0.09151940674078882
+    },
+    {
+      "model": "logistic",
+      "candidate": 5,
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "roc_auc": 0.938449053697183,
+      "average_precision": 0.5400663043719767,
+      "brier": 0.09135894748469413
+    },
+    {
+      "model": "forest",
+      "candidate": 1,
+      "parameters": {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "min_samples_leaf": 12,
+        "class_weight": null
+      },
+      "roc_auc": 0.9346390845070423,
+      "average_precision": 0.5273163910502918,
+      "brier": 0.041632016045677935
+    },
+    {
+      "model": "forest",
+      "candidate": 2,
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 8,
+        "class_weight": null
+      },
+      "roc_auc": 0.9396181778169014,
+      "average_precision": 0.5113088180514572,
+      "brier": 0.040977111081302815
+    },
+    {
+      "model": "forest",
+      "candidate": 3,
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "class_weight": null
+      },
+      "roc_auc": 0.9381877200704225,
+      "average_precision": 0.5099996715081028,
+      "brier": 0.04087395404145468
+    },
+    {
+      "model": "forest",
+      "candidate": 4,
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 8,
+        "class_weight": "balanced"
+      },
+      "roc_auc": 0.9394531249999999,
+      "average_precision": 0.5351937606962116,
+      "brier": 0.06467055181303817
+    }
+  ],
+  "baselines": {
+    "frequency": 0.08234891285738744,
+    "monthly": {
+      "1": 0.2535496957403651,
+      "2": 0.2345132743362832,
+      "3": 0.15725806451612903,
+      "4": 0.07708333333333334,
+      "5": 0.018145161290322582,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.018145161290322582,
+      "11": 0.13333333333333333,
+      "12": 0.10685483870967742
+    },
+    "persistence": {
+      "0": 0.03936567164179104,
+      "1": 0.5613305613305614
+    }
+  },
+  "cutoffs": {
+    "no_snow": 0.5,
+    "frequency": 0.5,
+    "monthly": 0.15,
+    "persistence": 0.5,
+    "logistic": 0.17,
+    "forest": 0.3
+  },
+  "calibration": "Unadjusted probabilities",
+  "threshold_rule": "Highest threshold in 0.05 to 0.50 by 0.01 maximizing validation F1; 0.50 for constant baselines"
+}
