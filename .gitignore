@@ -1,0 +1,47 @@
+# Python environments and tool caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Local project files and replay output
+/replay/
+/data/local/
+/results/tables/station_hourly_pairs.csv
+Ifrane*60160*monthly*.csv
+Ifrane*60160*hourly*.csv
+Ifrane*DGM*events*.csv
+/*.bundle
+
+# Credentials and local configuration
+.env
+.env.*
+/.aws/
+/.agents/
+/.codex/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+
+# Editors, temporary files, logs, and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini

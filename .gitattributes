@@ -1,0 +1,6 @@
+# Keep archived data and reference results byte-identical on checkout.
+*.csv -text
+results/metrics/*.json -text
+*.pdf binary
+*.png binary
+*.pkl binary
