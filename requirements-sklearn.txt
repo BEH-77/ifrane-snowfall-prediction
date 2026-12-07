@@ -1,3 +1,3 @@
-# Optional comparison backend. The published results use requirements.txt.
+# Optional comparison backend. The reference results use requirements.txt.
 -r requirements.txt
 scikit-learn==1.7.2

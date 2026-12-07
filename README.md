@@ -4,7 +4,9 @@
 
 MTH 3301 · Probability & Statistics for Engineers · Al Akhawayn University · Supervised by Dr. Lahcen Laayouni
 
-[Final research paper (PDF)](paper/FINAL_PAPER.pdf) · [Methodology](documentation/METHODOLOGY.md) · [Results and figures](documentation/RESULTS_EXPLAINED.md) · [Reproduction guide](documentation/REPRODUCIBILITY.md)
+[Methodology](documentation/METHODOLOGY.md) · [Results and figures](documentation/RESULTS_EXPLAINED.md) · [Reproduction guide](documentation/REPRODUCIBILITY.md)
+
+> This repository documents the archived-data experiment and its reproducible software. The manuscript is being maintained separately and is not distributed here.
 
 ## Research question
 
@@ -31,7 +33,7 @@ The loader checks units, timestamps, completeness, and physical ranges before gr
 
 ## Next-day experiment
 
-The nominal prediction time for day $d$ is 23:59 GMT on day $d-1$. The 13 inputs are nine prior-day weather and snowfall features, two trailing three-day summaries of temperature and precipitation, and sine and cosine encodings of the target month. All weather features are shifted before rolling. The first three calendar days supply startup history. Earlier dates can supply inputs for later splits, and models remain fixed through validation and test.
+The nominal prediction time for day $d$ is 23:59 GMT on day $d-1$. This is a retrospective prediction experiment, not a verified operational forecast. The 13 inputs are nine prior-day weather and snowfall features, two trailing three-day summaries of temperature and precipitation, and sine and cosine encodings of the target month. All weather features are shifted before rolling. The first three calendar days supply startup history. Earlier dates can supply inputs for later splits, and models remain fixed through validation and test.
 
 | Split | Eligible GMT target dates | Days | Snow days |
 | --- | --- | ---: | ---: |
@@ -41,18 +43,18 @@ The nominal prediction time for day $d$ is 23:59 GMT on day $d-1$. The 13 inputs
 
 Four baselines return zero, the overall training frequency, the target month's training frequency, or the training frequency conditional on yesterday's modeled class. **Logistic regression** fits an L2-regularized sigmoid to predictors standardized using training statistics. **Random forest** averages class probabilities from bootstrap-sampled classification trees with random feature subsets and weighted Gini splits.
 
-The paper and saved models use the standalone **NumPy** backend. Validation Brier score selected unweighted logistic regression with $C=10$ and an unweighted forest with 300 trees, maximum depth 12, and minimum leaf size 5. Validation F1 selected the decision cutoffs. Probability scores use the original, unadjusted probabilities. The [methodology](documentation/METHODOLOGY.md) explains the candidate grids, leakage controls, imbalance, and reliability analysis.
+The reference experiment and saved models use the standalone **NumPy** backend. Validation Brier score selected unweighted logistic regression with $C=10$ and an unweighted forest with 300 trees, maximum depth 12, and minimum leaf size 5. Validation F1 selected the decision cutoffs. Probability scores use the original, unadjusted probabilities. The [methodology](documentation/METHODOLOGY.md) explains the candidate grids, leakage controls, imbalance, and reliability analysis.
 
 ## Held-out results
 
-| Model | Cutoff | Precision | Recall | F1 | ROC-AUC | AP | Brier ↓ |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Always no snow | 0.50 | — | 0.000 | 0.000 | 0.5000 | 0.0879 | 0.0879 |
-| Training frequency | 0.50 | — | 0.000 | 0.000 | 0.5000 | 0.0879 | 0.0802 |
-| Monthly climatology | 0.15 | 0.232 | 0.692 | 0.348 | 0.8146 | 0.2178 | 0.0723 |
-| Prior-day persistence | 0.50 | 0.505 | 0.505 | 0.505 | 0.7289 | 0.2990 | 0.0637 |
-| Logistic regression | 0.17 | 0.489 | **0.758** | **0.595** | 0.9430 | 0.6358 | 0.0496 |
-| Random forest | 0.30 | **0.554** | 0.615 | 0.583 | **0.9453** | **0.6418** | **0.0488** |
+| Model | Cutoff | Accuracy | Precision | Recall | F1 | ROC-AUC | AP | Brier ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Always no snow | 0.50 | 91.21% | — | 0.000 | 0.000 | 0.5000 | 0.0879 | 0.0879 |
+| Training frequency | 0.50 | 91.21% | — | 0.000 | 0.000 | 0.5000 | 0.0879 | 0.0802 |
+| Monthly climatology | 0.15 | 77.20% | 0.232 | 0.692 | 0.348 | 0.8146 | 0.2178 | 0.0723 |
+| Prior-day persistence | 0.50 | 91.30% | 0.505 | 0.505 | 0.505 | 0.7289 | 0.2990 | 0.0637 |
+| Logistic regression | 0.17 | 90.92% | 0.489 | **0.758** | **0.595** | 0.9430 | 0.6358 | 0.0496 |
+| Random forest | 0.30 | **92.27%** | **0.554** | 0.615 | 0.583 | **0.9453** | **0.6418** | **0.0488** |
 
 AP is average precision. Lower Brier is better. Precision is undefined when a model issues zero alerts. The [full test metrics](results/metrics/test_metrics.csv) include all confusion counts and additional scores.
 
@@ -74,7 +76,7 @@ The analytical mean was **83.79** snowfall days. Simulations averaged **83.94** 
 
 ## Reproduce the core results
 
-From the project root, use Python 3.12 and a POSIX shell. The archived grid needed for the models is included. Poppler's `pdftotext` and `pdftoppm` are required for the delivery check.
+From the project root, use Python 3.12 and a POSIX shell. The archived grid needed for the models is included.
 
 ```bash
 python3.12 -m venv .venv
@@ -88,7 +90,7 @@ python -m unittest discover -s tests -v
 python verify_delivery.py --grid-only --replay "$replay_dir"
 ```
 
-Run `python run.py` to use the bundled grid and write to the ignored `replay/grid/` directory. The [reproduction guide](documentation/REPRODUCIBILITY.md) covers the full four-input run, separate paper rebuild, and optional scikit-learn implementation. Exact station and event snapshots are required for a full replay.
+Run `python run.py` to use the bundled grid and write to the ignored `replay/grid/` directory. The [reproduction guide](documentation/REPRODUCIBILITY.md) covers the full four-input run, numerical verification and optional scikit-learn implementation. Exact station and event snapshots are required for a full replay.
 
 ## Repository structure
 
@@ -99,7 +101,6 @@ Run `python run.py` to use the bundled grid and write to the ignored `replay/gri
 | [`src/`](src/), [`run.py`](run.py) | Aggregation, features, model fitting, evaluation, simulation, and figures |
 | [`results/metrics/`](results/metrics/), [`results/tables/`](results/tables/) | Predictions, statistical summaries, model selection, and scores |
 | [`results/models/`](results/models/), [`results/figures/`](results/figures/) | Fitted NumPy bundles and published plots |
-| [`paper/`](paper/) | Final paper and editable manuscript, tables, and bibliography |
 | [`documentation/`](documentation/), [`tests/`](tests/) | Technical guides, validation evidence, and automated tests |
 
 ## Scientific limitations
@@ -110,6 +111,6 @@ Scores measure reproduction of one archived grid product at one location. The lo
 
 Malak Eddaoudi led dataset assembly, statistical analysis, probability modeling, and the initial manuscript. Badreddine El Habra led machine learning, computational evaluation, simulation, and final technical integration. Codex assisted with code and writing. Computations were checked against the supplied data, original statistical outputs, saved predictions, and tests. [Team contributions](documentation/TEAM_CONTRIBUTIONS.md) · [AI assistance and verification](documentation/AI_USAGE_AND_VALIDATION.md)
 
-Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The raw grid CSV is unchanged. The daily dataset and analysis are derived from it. Supplementary sources are JMA ClimatView, Infoclimat, and published DGM-attributed reports. The paper's references include Behrangi et al. on near-surface precipitation phase and Stauffer et al. on probabilistic snowfall in complex terrain. [Data credits and terms](documentation/DATA_PROVENANCE.md) · [Full bibliography](paper/editable_source/references.tsv)
+Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The raw grid CSV is unchanged. The daily dataset and analysis are derived from it. Supplementary sources are JMA ClimatView, Infoclimat, and published DGM-attributed reports. Background literature includes Behrangi et al. on near-surface precipitation phase and Stauffer et al. on probabilistic snowfall in complex terrain. [Data credits and terms](documentation/DATA_PROVENANCE.md) · [References](documentation/REFERENCES.tsv)
 
-The authors have not selected a project-wide license for the code or manuscript.
+The authors have not selected a project-wide license for the code. Public access does not itself grant redistribution rights to the code.

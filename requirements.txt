@@ -1,4 +1,4 @@
-# Verified NumPy analysis, paper build, and delivery checks (Python 3.12)
+# Verified NumPy analysis, visualization, and reference checks (Python 3.12)
 numpy==2.3.5
 pandas==2.2.3
 reportlab==4.4.9

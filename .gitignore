@@ -45,3 +45,10 @@ credentials.json
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Manuscript and private publication materials are maintained separately
+/paper/
+/build_paper.py
+/FINAL_PAPER*.pdf
+/manuscript*
+/private/

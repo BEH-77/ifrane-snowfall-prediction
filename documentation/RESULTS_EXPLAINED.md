@@ -37,32 +37,32 @@ Read each confusion matrix with modeled outcomes on the rows and thresholded dec
 
 Both models beat monthly climatology by Brier and AP in every test year. Ranking between the two learners varied. Rescoring through 26 August 2026 retained all 91 positives and omitted 66 negatives. Logistic and forest Brier were 0.0530 and 0.0521 on the shorter endpoint, with AP of 0.6359 and 0.6418. These evaluations used the same probabilities and thresholds. [Test scores by period](../results/metrics/test_by_period.csv)
 
-## What each paper figure shows
+## Figure guide
 
 | Figure | How to read it |
 |---|---|
-| [1. Temperature density](../results/figures/temperature_density.pdf) | Bar areas represent fractions of days. The dashed normal curve matches the sample mean and spread for comparison. A nearly symmetric histogram alone does not show a normal distribution. |
-| [2. Temperature CDF](../results/figures/temperature_ecdf.pdf) | Read the height at a chosen temperature to get the fraction of days at or below it. Around 2.08% of days had a mean of 0 °C or lower. |
-| [3. Month rates](../results/figures/monthly_frequency.pdf) | Each bar divides the number of snowfall days in a month by the number of days available for that month. January is the highest. |
-| [4. Correlation heatmap](../results/figures/correlation.pdf) | It shows same-day linear association and overlap among inputs. Strong temperature correlations explain why individual coefficients can be hard to isolate. |
-| [5. Hourly station comparison](../results/figures/station_temperature.pdf) | A point is one paired timestamp. Points near the diagonal mean the grid and station temperature are similar. The comparison applies to temperature. |
-| [6. Confusion matrices](../results/figures/confusion_matrices.pdf) | Rows are grid outcomes and columns are decisions. The lower-left cell is a missed snowfall day. The upper-right is a false alert. |
-| [7. Precision–recall](../results/figures/precision_recall.pdf) | Higher precision at a given recall is better. The low horizontal line is the snowfall frequency in test. AP summarizes precision as recall increases. |
-| [8. ROC](../results/figures/roc.pdf) | The vertical axis is recall and the horizontal axis is the false-positive rate. Better ranking generally stays above the diagonal. PR is especially informative here because positives are rare. |
-| [9. Reliability](../results/figures/reliability.pdf) | For each bin compare mean predicted probability to the fraction of positive grid labels. Above the diagonal means underprediction in the bin. The forest's highest bin averaged 68.78% versus 81.25% observed grid frequency (26 positives in 32 days). |
-| [10. Feature importance](../results/figures/feature_importance.pdf) | Each bar is the average Brier increase when one validation feature is shuffled. Prior-day surface pressure ranked highest, with mean increase 0.0056 over 30 permutations. Correlated predictors can substitute for one another or create unusual shuffled weather combinations. |
-| [11. Winter probabilities](../results/figures/winter_probabilities.pdf) | The colored lines are daily scores and bottom marks are positive labels. Several snow sequences have elevated probabilities. Some isolated events have low scores. |
-| [12. Monte Carlo](../results/figures/monte_carlo.pdf) | Bars count simulated totals. The dark range is the central 95% simulated interval. The dashed line marks the archive's total of 91. |
+| [Temperature density](../results/figures/temperature_density.pdf) | Bar areas represent fractions of days. The dashed normal curve matches the sample mean and spread for comparison. A nearly symmetric histogram alone does not show a normal distribution. |
+| [Temperature CDF](../results/figures/temperature_ecdf.pdf) | Read the height at a chosen temperature to get the fraction of days at or below it. Around 2.08% of days had a mean of 0 °C or lower. |
+| [Month rates](../results/figures/monthly_frequency.pdf) | Each bar divides the number of snowfall days in a month by the number of days available for that month. January is the highest. |
+| [Correlation heatmap](../results/figures/correlation.pdf) | It shows same-day linear association and overlap among inputs. Strong temperature correlations explain why individual coefficients can be hard to isolate. |
+| [Hourly station comparison](../results/figures/station_temperature.pdf) | A point is one paired timestamp. Points near the diagonal mean the grid and station temperature are similar. The comparison applies to temperature. |
+| [Confusion matrices](../results/figures/confusion_matrices.pdf) | Rows are grid outcomes and columns are decisions. The lower-left cell is a missed snowfall day. The upper-right is a false alert. |
+| [Precision–recall](../results/figures/precision_recall.pdf) | Higher precision at a given recall is better. The low horizontal line is the snowfall frequency in test. AP summarizes precision as recall increases. |
+| [ROC](../results/figures/roc.pdf) | The vertical axis is recall and the horizontal axis is the false-positive rate. Better ranking generally stays above the diagonal. PR is especially informative here because positives are rare. |
+| [Reliability](../results/figures/reliability.pdf) | For each bin compare mean predicted probability to the fraction of positive grid labels. Above the diagonal means underprediction in the bin. The forest's highest bin averaged 68.78% versus 81.25% observed grid frequency (26 positives in 32 days). |
+| [Feature importance](../results/figures/feature_importance.pdf) | Each bar is the average Brier increase when one validation feature is shuffled. Prior-day surface pressure ranked highest, with mean increase 0.0056 over 30 permutations. Correlated predictors can substitute for one another or create unusual shuffled weather combinations. |
+| [Winter probabilities](../results/figures/winter_probabilities.pdf) | The colored lines are daily scores and bottom marks are positive labels. Several snow sequences have elevated probabilities. Some isolated events have low scores. |
+| [Monte Carlo](../results/figures/monte_carlo.pdf) | Bars count simulated totals. The dark range is the central 95% simulated interval. The dashed line marks the archive's total of 91. |
 
 The supplemental Bernoulli chart visualizes class imbalance, the condition chart shows the large change when cold and humidity coincide, the correlation ranking sorts the same-day weather associations, and the workflow chart connects raw data, fitting and evaluation.
 
-The paper's Section VII.C uses the phrase “held-out predictor importance.” Figure 10, its caption, and the implementation specify the **validation** set, which also served for model selection. The importance values describe model reliance on that set. The logistic wet-bulb coefficient corresponds to an odds multiplier of 0.216 per training standard deviation, holding other predictors fixed. Both forms of interpretation are sensitive to correlated weather predictors. [Forest permutation results](../results/tables/forest_permutation.csv) · [Logistic coefficients](../results/tables/logistic_coefficients.csv)
+Permutation importance is measured on the **validation** set, which also served for model selection. The importance values describe model reliance on that set. The logistic wet-bulb coefficient corresponds to an odds multiplier of 0.216 per training standard deviation, holding other predictors fixed. Both forms of interpretation are sensitive to correlated weather predictors. [Forest permutation results](../results/tables/forest_permutation.csv) · [Logistic coefficients](../results/tables/logistic_coefficients.csv)
 
 ## What the simulation says
 
 The forest was chosen for simulation by validation Brier. The experiment independently draws a binary outcome at each day's fixed probability, repeating the full set of draws 20,000 times. The simulated total averaged 83.94 days, with SD 6.99 and variance 48.87 days². The analytical mean and variance were 83.79 days and 48.98 days². The central range of 70–98 contains the 91 modeled test positives. This range describes counts under fixed probabilities and independent draws. It omits uncertainty in the fitted models, shared storms and error against snowfall measurements. A winter-planning exercise can use such a distribution to discuss reserve staffing while relying on official forecasts and road observations for decisions. [Simulation summary](../results/metrics/monte_carlo.json) · [Simulated counts](../results/metrics/monte_carlo_draws.csv)
 
-## Likely professor questions
+## Interpretation and frequently asked questions
 
 1. **What is the random variable?** S is 1 if the sum of estimated new snowfall on the GMT date exceeds zero and 0 otherwise. It is a Bernoulli variable for one date.
 2. **Why use an any-positive threshold?** It preserves the original research label. The historical rate drops from 8.06% to 4.24% when we require at least 1 cm, so application choices about what counts as snow matter.
