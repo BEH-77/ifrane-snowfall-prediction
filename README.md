@@ -83,12 +83,12 @@ python -m pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1
 
 replay_dir=$(mktemp -d)
-python run.py --grid-only --backend numpy --output "$replay_dir"
+python run.py --backend numpy --output "$replay_dir"
 python -m unittest discover -s tests -v
 python verify_delivery.py --grid-only --replay "$replay_dir"
 ```
 
-The [reproduction guide](documentation/REPRODUCIBILITY.md) covers the full four-input run, separate paper rebuild, and optional scikit-learn implementation. Exact station and event snapshots are required for a full replay.
+Run `python run.py` to use the bundled grid and write to the ignored `replay/grid/` directory. The [reproduction guide](documentation/REPRODUCIBILITY.md) covers the full four-input run, separate paper rebuild, and optional scikit-learn implementation. Exact station and event snapshots are required for a full replay.
 
 ## Repository structure
 

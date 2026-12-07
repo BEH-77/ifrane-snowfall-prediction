@@ -122,12 +122,15 @@ def run(inputs, output, backend, *, grid_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inputs", type=Path, help="Directory containing the archived CSVs")
-    parser.add_argument("--output", type=Path, help="Root for generated data and analysis results")
+    parser.add_argument("--inputs", type=Path,
+                        help="Directory containing the four archived CSVs for a full replay")
+    parser.add_argument("--output", type=Path, help="Root for generated results (default: replay/grid or replay/full)")
     parser.add_argument("--backend", choices=("sklearn", "numpy"), default="numpy",
                         help="Use scikit-learn or the standalone NumPy implementation")
-    parser.add_argument("--grid-only", action="store_true", help="Skip supplementary station and event comparisons")
+    parser.add_argument("--grid-only", action="store_true",
+                        help="Use only the grid CSV, even when --inputs is supplied")
     args = parser.parse_args()
-    inputs = args.inputs or (HERE / "data" / "raw" if args.grid_only else HERE.parent)
-    output = args.output or (HERE / "replay" / "grid" if args.grid_only else HERE)
-    run(inputs, output, args.backend, grid_only=args.grid_only)
+    grid_only = args.grid_only or args.inputs is None
+    inputs = args.inputs or HERE / "data" / "raw"
+    output = args.output or HERE / "replay" / ("grid" if grid_only else "full")
+    run(inputs, output, args.backend, grid_only=grid_only)

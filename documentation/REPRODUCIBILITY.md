@@ -19,31 +19,47 @@ export OPENBLAS_NUM_THREADS=1
 
 ```bash
 grid_replay=$(mktemp -d)
-python run.py --grid-only --inputs data/raw --backend numpy --output "$grid_replay"
+python run.py --backend numpy --output "$grid_replay"
 python -m unittest discover -s tests -v
 python verify_delivery.py --grid-only --replay "$grid_replay"
 ```
 
-This mode rebuilds the daily table, statistical summaries from the grid, both model families and four baselines, predictions, scores, reliability, Monte Carlo draws, and 15 vector plots. It omits the supplementary comparison tables and station-temperature plot. The tests use the tracked grid snapshot and saved artifacts. The delivery check verifies the published PDF and compares the core replay with the committed numerical outputs and fitted models. It also checks the grid audit, including the input digest. To validate the release PDF without a replay, run `python verify_delivery.py`.
+This mode rebuilds the daily table, statistical summaries from the grid, both model families and four baselines, predictions, scores, reliability, Monte Carlo draws, and 15 vector plots. It omits the supplementary comparison tables and station-temperature plot. The tests use the tracked grid snapshot and saved artifacts. The delivery check verifies the published PDF and compares the core replay with the committed numerical outputs and fitted models. It also checks the grid audit, including the input digest. To validate the release PDF without a replay, run `python verify_delivery.py`. Run `python run.py` to write a core replay to `replay/grid/`.
 
 ## Full replay and paper generation
 
-Use the same archived files listed in [data sources](DATA_PROVENANCE.md). The original project layout has all four CSVs one directory above the repository. With that layout, check the entire original archive and run the analysis as follows.
+For this optional step, obtain authorized local copies of the three supplementary CSVs in [data sources](DATA_PROVENANCE.md). Place them in the ignored directory `data/local/` alongside a copy of the bundled grid CSV. The original project also has a [checksum manifest](ORIGINAL_CHECKSUMS.sha256) for all 14 source materials. The check below uses the four recorded CSV hashes and runs from the repository root. To work from another authorized input directory, set `INPUTS_DIR` before running these commands.
 
 ```bash
-(cd .. && sha256sum --check snowfall_project_final/documentation/ORIGINAL_CHECKSUMS.sha256)
+inputs_dir=${INPUTS_DIR:-data/local}
+python - "$inputs_dir" <<'PY'
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+inputs = Path(sys.argv[1])
+audit = json.loads(Path("results/metrics/data_audit.json").read_text())
+for source in audit["files"].values():
+    path = inputs / source["name"]
+    with path.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if digest != source["sha256"]:
+        raise SystemExit(f"Checksum mismatch for {path}")
+    print(f"Verified {path.name}")
+PY
 
 full_replay=$(mktemp -d)
-python run.py --inputs .. --backend numpy --output "$full_replay"
+python run.py --inputs "$inputs_dir" --backend numpy --output "$full_replay"
 python build_paper.py --analysis "$full_replay" --pdf "$full_replay/FINAL_PAPER.pdf"
 python verify_delivery.py --replay "$full_replay"
 python verify_delivery.py --analysis "$full_replay" --pdf "$full_replay/FINAL_PAPER.pdf"
 cmp paper/FINAL_PAPER.pdf "$full_replay/FINAL_PAPER.pdf"
 ```
 
-If the repository directory has a different name, adjust the checksum manifest path. On macOS use `shasum -a 256 -c` in place of GNU `sha256sum --check`. If working with only the four CSVs, compare their digests individually to the [input hashes](../results/metrics/data_audit.json) and use `--inputs data/local` or another directory containing all four. Include a copy of the bundled grid CSV when using a different input directory. Discovery tolerates filename suffixes such as `(1)` when matching files are byte-identical and rejects ambiguous inputs. Exact replay uses the recorded original filenames for the audit.
+Keep the archived filenames for the checksum check and exact replay. Input discovery tolerates filename suffixes such as `(1)` when matching files are byte-identical and rejects ambiguous inputs.
 
-Keep replay outputs separate from the checked-in artifacts. The short `python run.py` command follows the original full workflow, reads the parent directory, and writes into this project. A grid-only replay defaults to `replay/grid/` if you omit `--output`.
+Replay outputs default to ignored directories so the reference outputs stay available for comparison. A full run with `--inputs` defaults to `replay/full/` if you omit `--output`. After a full run in that location, `python build_paper.py` reads `replay/full/` and writes `replay/full/FINAL_PAPER.pdf`. Supply `--grid-only` with `--inputs` if you're replaying the core experiment using a grid archive stored in a different directory.
 
 The [editable manuscript](../paper/editable_source/manuscript.md) uses numbered figure, table, and equation directives and named placeholders. [Paper content code](../paper/editable_source/paper_content.py) builds the tables and numerical text from the saved analysis. The builder regenerates vector drawings from the analysis data, including the hourly pairs used for Figure 5. A fresh paper build therefore needs a full replay or a complete local analysis directory. The release PDF and its published figures can be read and checked directly after cloning.
 

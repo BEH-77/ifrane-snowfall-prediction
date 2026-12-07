@@ -2,15 +2,16 @@
 
 ## Repository publication checks
 
-The publication replay used Python 3.12.14 and the pinned NumPy, pandas, ReportLab, and pypdf versions. The original 14-file SHA-256 manifest passed again. The committed Open-Meteo input is a byte-identical copy of its archived CSV.
+The standalone checkout was verified from its own repository root using Python 3.12.14 and the pinned NumPy, pandas, ReportLab, and pypdf versions. The original 14-file SHA-256 manifest passed again. The committed Open-Meteo input is a byte-identical copy of its archived CSV.
 
 | Check | Outcome |
 | --- | --- |
-| Public grid-only replay | 23 numerical and model files matched byte for byte. The grid audit also matched after excluding the supplementary records by design. |
-| Full four-input replay | All 27 local numerical and model files matched byte for byte, including the hourly station pairs retained locally. |
+| Public grid-only replay | The default command used the tracked grid. All 23 numerical and model files matched byte for byte. The grid audit also matched with the supplementary records excluded by design. |
+| Full four-input replay | All 26 tracked reference files matched byte for byte, and a separate comparison reproduced the locally retained hourly station pairs. The replay used explicitly supplied archived CSVs. |
 | Tests | All 13 tests passed with the bundled grid as input. The suite checks date boundaries, target-day and future-data mutations, training-only scaling, replayed scores, fitted model reloads, and exact simulation draws. |
 | Research PDF | The separate full replay and rebuild produced the same SHA-256 as the original PDF, `c19aebade1ccc6ea2bfd01ac71345cbf84e866b5a41a0a4607f354fc764123ef`. All eight pages rendered. The delivery check verified manuscript values, all rows in 12 tables, 12 figures, all six equation numbers, 17 reference destinations, and A4 text bounds. |
 | Standalone figures | All 16 saved vector figures matched rendered images from the full replay. All three README previews matched their source vectors at the preview resolution. |
+| Links and publication inputs | All 85 relative Markdown links and embedded image paths resolved inside the repository. The publication files passed credential signature and size checks. |
 | Terminology in the paper | The implementation computes forest permutation importance on validation, as the figure caption states. Section VII.C calls it “held-out predictor importance.” [Results explanation](RESULTS_EXPLAINED.md) |
 
 [Replay commands and environment](REPRODUCIBILITY.md) · [Data access and redistribution](DATA_PROVENANCE.md)
