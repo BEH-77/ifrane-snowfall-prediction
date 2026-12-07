@@ -109,7 +109,7 @@ Scores measure reproduction of one archived grid product at one location. The lo
 
 ## Contributions, sources, and license
 
-Malak Eddaoudi led dataset assembly, statistical analysis, probability modeling, and the initial manuscript. Badreddine El Habra led machine learning, computational evaluation, simulation, and final technical integration. Codex assisted with code and writing. Computations were checked against the supplied data, original statistical outputs, saved predictions, and tests. [Team contributions](documentation/TEAM_CONTRIBUTIONS.md) · [AI assistance and verification](documentation/AI_USAGE_AND_VALIDATION.md)
+Malak Eddaoudi led dataset assembly, statistical analysis, probability modeling, and the initial manuscript. Badreddine El Habra led machine learning, computational evaluation, simulation, and final technical integration. Computations were checked against the supplied data, original statistical outputs, saved predictions, and tests. [Team contributions](documentation/TEAM_CONTRIBUTIONS.md) · [Computational validation](documentation/FINAL_VALIDATION_REPORT.md)
 
 Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The raw grid CSV is unchanged. The daily dataset and analysis are derived from it. Supplementary sources are JMA ClimatView, Infoclimat, and published DGM-attributed reports. Background literature includes Behrangi et al. on near-surface precipitation phase and Stauffer et al. on probabilistic snowfall in complex terrain. [Data credits and terms](documentation/DATA_PROVENANCE.md) · [References](documentation/REFERENCES.tsv)
 
